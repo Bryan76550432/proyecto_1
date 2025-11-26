@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="bi bi-plus-circle"></i> Registrar Historial Médico
+                </h3>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('save_historial') }}" method="post">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="id_paciente" class="form-label">Paciente</label>
+                            <select class="form-control" id="id_paciente" name="id_paciente" required>
+                                <option value="">Seleccionar Paciente</option>
+                                {% for paciente in pacientes %}
+                                <option value="{{ paciente.id_paciente }}">
+                                    {{ paciente.nombres }} {{ paciente.apellidos }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="id_medico" class="form-label">Médico</label>
+                            <select class="form-control" id="id_medico" name="id_medico" required>
+                                <option value="">Seleccionar Médico</option>
+                                {% for medico in medicos %}
+                                <option value="{{ medico.id_medico }}">
+                                    {{ medico.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="id_servicio" class="form-label">Servicio</label>
+                            <select class="form-control" id="id_servicio" name="id_servicio" required>
+                                <option value="">Seleccionar Servicio</option>
+                                {% for servicio in servicios %}
+                                <option value="{{ servicio.id_servicio }}">
+                                    {{ servicio.nombre_servicio }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="diagnostico" class="form-label">Diagnóstico</label>
+                        <textarea class="form-control" id="diagnostico" name="diagnostico" rows="3" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tratamiento" class="form-label">Tratamiento</label>
+                        <textarea class="form-control" id="tratamiento" name="tratamiento" rows="3" required></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index_historial') }}" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Guardar Historial
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

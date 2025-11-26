@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-clipboard-plus"></i> Gestión de Servicios</h1>
+    <a href="{{ url_for('create_servicio') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Nuevo Servicio
+    </a>
+</div>
+
+<!-- Tabla de Servicios -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre del Servicio</th>
+                        <th>Costo (Bs.)</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for servicio in servicios %}
+                    <tr>
+                        <td>{{ servicio.id_servicio }}</td>
+                        <td>{{ servicio.nombre_servicio }}</td>
+                        <td>Bs. {{ servicio.costo }}</td>
+                        <td>{{ servicio.descripcion }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

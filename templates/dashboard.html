@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+        <p class="text-muted">Bienvenido {{ session.nombre_usuario }} ({{ session.rol|title }}) - Hoy es {{ fecha_hoy }}
+        </p>
+    </div>
+</div>
+
+<!-- Tarjetas de Estadísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_pacientes }}</h4>
+                        <p>Pacientes</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-people" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ citas_hoy }}</h4>
+                        <p>Citas Hoy</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-calendar-check" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_medicos }}</h4>
+                        <p>Médicos</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-person-badge" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_servicios }}</h4>
+                        <p>Servicios</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-clipboard-plus" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Menú de Navegación -->
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-people text-primary" style="font-size: 2rem;"></i>
+                <h5 class="card-title">Pacientes</h5>
+                <a href="{{ url_for('index_pacientes') }}" class="btn btn-primary btn-sm">Gestionar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-plus text-success" style="font-size: 2rem;"></i>
+                <h5 class="card-title">Citas</h5>
+                <a href="{{ url_for('index_citas') }}" class="btn btn-success btn-sm">Gestionar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge text-warning" style="font-size: 2rem;"></i>
+                <h5 class="card-title">Médicos</h5>
+                <a href="{{ url_for('index_medicos') }}" class="btn btn-warning btn-sm">Gestionar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-clipboard-plus text-info" style="font-size: 2rem;"></i>
+                <h5 class="card-title">Servicios</h5>
+                <a href="{{ url_for('index_servicios') }}" class="btn btn-info btn-sm">Gestionar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-file-medical text-danger" style="font-size: 2rem;"></i>
+                <h5 class="card-title">Historial</h5>
+                <a href="{{ url_for('index_historial') }}" class="btn btn-danger btn-sm">Gestionar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Citas de Hoy -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-calendar-day"></i> Citas para Hoy ({{ fecha_hoy }})</h5>
+            </div>
+            <div class="card-body">
+                {% if citas_hoy_detalle %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Motivo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cita in citas_hoy_detalle %}
+                            <tr>
+                                <td>{{ cita.hora }}</td>
+                                <td>{{ cita.nombres }} {{ cita.apellidos }}</td>
+                                <td>{{ cita.medico_nombre }}</td>
+                                <td>{{ cita.motivo }}</td>
+                                <td>
+                                    <span
+                                        class="badge bg-{{ 'success' if cita.estado == 'completada' else 'warning' }}">
+                                        {{ cita.estado }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No hay citas programadas para hoy.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
